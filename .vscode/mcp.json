@@ -1,0 +1,91 @@
+{
+  "servers": {
+    "github": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_TOKEN": "${input:github_token}"
+      }
+    },
+    "azure": {
+      "command": "npx",
+      "args": ["-y", "@azure/mcp@latest"]
+    },
+    "playwright": {
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@latest"]
+    },
+    "markitdown": {
+      "command": "npx",
+      "args": ["-y", "@microsoft/markitdown-mcp@latest"]
+    },
+    "learn": {
+      "command": "npx",
+      "args": ["-y", "@microsoft/learn-mcp@latest"]
+    },
+    "workiq": {
+      "command": "npx",
+      "args": ["-y", "@microsoft/workiq-mcp@latest"],
+      "env": {
+        "WORKIQ_TENANT_ID": "${input:workiq_tenant_id}"
+      }
+    },
+    "jira-onprem": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-server-jira"],
+      "env": {
+        "JIRA_URL": "${input:jira_url}",
+        "JIRA_TOKEN": "${input:jira_token}",
+        "JIRA_EMAIL": "${input:jira_email}"
+      }
+    },
+    "azuredevops-onprem": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-server-azure-devops"],
+      "env": {
+        "AZDO_ORG_URL": "${input:azdo_url}",
+        "AZDO_PAT": "${input:azdo_pat}"
+      }
+    }
+  },
+  "inputs": [
+    {
+      "id": "github_token",
+      "type": "promptString",
+      "description": "GitHub Personal Access Token (scopes: repo, read:org)",
+      "password": true
+    },
+    {
+      "id": "workiq_tenant_id",
+      "type": "promptString",
+      "description": "Work IQ Tenant ID"
+    },
+    {
+      "id": "jira_url",
+      "type": "promptString",
+      "description": "Jira Server URL (e.g., https://jira.yourcompany.com)"
+    },
+    {
+      "id": "jira_token",
+      "type": "promptString",
+      "description": "Jira API Token",
+      "password": true
+    },
+    {
+      "id": "jira_email",
+      "type": "promptString",
+      "description": "Jira account email"
+    },
+    {
+      "id": "azdo_url",
+      "type": "promptString",
+      "description": "Azure DevOps Server URL (e.g., https://ado.yourcompany.com/collection)"
+    },
+    {
+      "id": "azdo_pat",
+      "type": "promptString",
+      "description": "Azure DevOps Personal Access Token",
+      "password": true
+    }
+  ]
+}

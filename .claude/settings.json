@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "Read",
+      "Write",
+      "Edit",
+      "MultiEdit",
+      "Bash(*)",
+      "mcp__github__*",
+      "mcp__playwright__*",
+      "mcp__markitdown__*"
+    ],
+    "deny": []
+  },
+  "mcpServers": {
+    "github": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_TOKEN": "${GITHUB_TOKEN}"
+      }
+    },
+    "playwright": {
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@latest"]
+    },
+    "markitdown": {
+      "command": "npx",
+      "args": ["-y", "@microsoft/markitdown-mcp@latest"]
+    }
+  }
+}

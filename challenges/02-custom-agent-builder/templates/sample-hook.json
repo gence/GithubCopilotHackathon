@@ -1,0 +1,9 @@
+{
+  "event": "PreToolUse",
+  "tools": ["insert_edit_into_file", "replace_string_in_file", "create_file"],
+  "steps": [
+    {
+      "run": "echo 'Hook: Reviewing edit to file — checking for common issues'"
+    }
+  ]
+}
